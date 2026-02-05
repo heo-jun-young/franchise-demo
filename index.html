@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>황금쌀국수 - 베트남 정통 쌀국수 프랜차이즈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --yellow: #FFD700;
+            --yellow-dark: #E6C200;
+            --red: #8B0000;
+            --red-dark: #5C0000;
+            --dark-brown: #2D1810;
+            --brown: #4A2C2A;
+            --cream: #FFF8DC;
+            --white: #FFFFFF;
+            --gold: #DAA520;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--red-dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            height: 80px;
+        }
+
+        nav {
+            display: flex;
+            gap: 50px;
+        }
+
+        nav a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 800;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 36px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-name {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 28px;
+            color: var(--red);
+            letter-spacing: 2px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: var(--red);
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 50%, var(--dark-brown) 100%);
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .lantern {
+            position: absolute;
+            font-size: 60px;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        .lantern-1 { top: 20px; right: 100px; }
+        .lantern-2 { top: 40px; right: 200px; animation-delay: 0.5s; }
+        .lantern-3 { top: 10px; right: 300px; animation-delay: 1s; }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* 프로모션 배너 */
+        .promo-banner {
+            background: linear-gradient(135deg, #00BFFF 0%, #1E90FF 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+
+        .promo-tag {
+            display: inline-block;
+            background: var(--dark-brown);
+            color: var(--white);
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .promo-title {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 32px;
+            color: var(--yellow);
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .promo-amount {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 72px;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .promo-image {
+            position: relative;
+            z-index: 10;
+        }
+
+        .promo-image img {
+            width: 180px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .money-icon {
+            font-size: 120px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .promo-note {
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 16px;
+        }
+
+        .hero-right {
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--yellow);
+            color: var(--yellow);
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 80px;
+            color: var(--yellow);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .hero-food-image {
+            position: absolute;
+            bottom: -60px;
+            right: 0;
+            width: 500px;
+        }
+
+        .hero-food-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        /* Floating Decoration */
+        .float-decor {
+            position: absolute;
+            background: var(--yellow);
+            padding: 16px 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .float-decor.decor-1 {
+            top: 150px;
+            right: 80px;
+        }
+
+        .float-decor-icon {
+            font-size: 32px;
+        }
+
+        .float-decor-text {
+            color: var(--dark-brown);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        /* Bottom Contact Bar */
+        .contact-bar {
+            background: var(--dark-brown);
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 4px solid var(--yellow);
+        }
+
+        .contact-brand {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 28px;
+            color: var(--yellow);
+        }
+
+        .contact-phone {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-phone-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .contact-phone-number {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 36px;
+            color: var(--white);
+        }
+
+        .contact-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .contact-form input,
+        .contact-form select {
+            padding: 14px 20px;
+            border: none;
+            font-size: 14px;
+            font-family: inherit;
+            min-width: 140px;
+        }
+
+        .contact-form input::placeholder {
+            color: #999;
+        }
+
+        .contact-form button {
+            background: var(--red);
+            color: var(--white);
+            padding: 14px 32px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: var(--yellow);
+            color: var(--dark-brown);
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--dark-brown);
+            padding: 100px 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 48px;
+            color: var(--yellow);
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--yellow);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.7;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--red-dark);
+            padding: 100px 60px;
+            position: relative;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--dark-brown);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+        }
+
+        .menu-card:hover {
+            border-color: var(--yellow);
+            transform: scale(1.03);
+        }
+
+        .menu-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover .menu-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-content {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .menu-badge {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .menu-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--yellow);
+        }
+
+        .menu-card p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 12px;
+        }
+
+        .menu-price {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 24px;
+            color: var(--white);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--yellow);
+            padding: 80px 60px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 64px;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-brown);
+        }
+
+        /* Cost Section */
+        .cost {
+            background: var(--dark-brown);
+            padding: 100px 60px;
+        }
+
+        .cost-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .cost-content h2 {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 44px;
+            color: var(--yellow);
+            margin-bottom: 24px;
+        }
+
+        .cost-content p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 32px;
+            line-height: 1.9;
+        }
+
+        .cost-table {
+            background: var(--red-dark);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cost-row:last-child {
+            border-bottom: none;
+            background: var(--red);
+        }
+
+        .cost-label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .cost-value {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 22px;
+            color: var(--yellow);
+        }
+
+        .cost-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        /* Support Section */
+        .support {
+            background: var(--red-dark);
+            padding: 100px 60px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .support-card {
+            background: var(--dark-brown);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid var(--yellow);
+            transition: all 0.4s ease;
+        }
+
+        .support-card:hover {
+            transform: translateX(10px);
+        }
+
+        .support-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .support-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--yellow);
+        }
+
+        .support-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--dark-brown);
+            padding: 100px 60px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--red-dark);
+            padding: 36px;
+            border-radius: 20px;
+            border: 2px solid var(--red);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark-brown);
+        }
+
+        .review-info strong {
+            display: block;
+            font-size: 17px;
+            color: var(--yellow);
+            margin-bottom: 4px;
+        }
+
+        .review-info span {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .review-stars {
+            color: var(--yellow);
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.9;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            padding: 100px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta h2 {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 52px;
+            color: var(--yellow);
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 20px 50px;
+            font-size: 18px;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-primary {
+            background: var(--yellow);
+            color: var(--dark-brown);
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 3px solid var(--white);
+        }
+
+        .cta-btn-secondary:hover {
+            background: var(--white);
+            color: var(--dark-brown);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a0f0a;
+            padding: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo-name {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 32px;
+            color: var(--yellow);
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            background: var(--red-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--yellow);
+            color: var(--dark-brown);
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--yellow);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .features-grid,
+            .menu-grid,
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-main {
+                padding: 0 24px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero-container,
+            .cost-container {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .hero-title {
+                font-size: 52px;
+            }
+
+            .hero-food-image {
+                position: relative;
+                width: 100%;
+                bottom: auto;
+            }
+
+            .contact-bar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 30px 24px;
+            }
+
+            .contact-form {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .features,
+            .menu,
+            .stats,
+            .cost,
+            .support,
+            .reviews,
+            .cta {
+                padding: 60px 24px;
+            }
+
+            .features-grid,
+            .menu-grid,
+            .support-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            footer {
+                padding: 40px 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .lantern {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-main">
+            <nav>
+                <a href="#">인테리어</a>
+                <a href="#">본사지원</a>
+                <a href="#">메뉴</a>
+            </nav>
+            <a href="#" class="logo">
+                <span class="logo-icon">🍜</span>
+                <div class="logo-text">
+                    <span class="logo-name">황금쌀국수</span>
+                    <span class="logo-sub">Golden Pho Restaurant</span>
+                </div>
+            </a>
+            <nav>
+                <a href="#">매출</a>
+                <a href="#">개설비용</a>
+                <a href="#">고객리뷰</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-decorations">
+            <span class="lantern lantern-1">🏮</span>
+            <span class="lantern lantern-2">🏮</span>
+            <span class="lantern lantern-3">🏮</span>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-left">
+                <!-- 프로모션 배너 -->
+                <div class="promo-banner">
+                    <span class="promo-tag">창 업 프 로 모 션</span>
+                    <h3 class="promo-title">창업대출 지원</h3>
+                    <div class="promo-amount">3,000만원~</div>
+                    <div class="money-icon">💵</div>
+                    <p class="promo-note">※ 신용 조회 후 변동될 수 있습니다.</p>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-content">
+                    <span class="hero-badge">🏆 고객도 사로잡는 10년차 장수 프랜차이즈</span>
+                    <h1 class="hero-title">황금<br>쌀국수</h1>
+                    <p class="hero-subtitle">베트남 현지의 맛을 그대로!<br>10년간 검증된 맛과 시스템으로 성공 창업을 약속합니다.</p>
+                </div>
+
+                <div class="hero-food-image">
+                    <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800&q=80" alt="쌀국수">
+                </div>
+
+                <div class="float-decor decor-1">
+                    <span class="float-decor-icon">🚢</span>
+                    <span class="float-decor-text">VIETNAM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Bar -->
+    <div class="contact-bar">
+        <div class="contact-brand">황금쌀국수</div>
+        <div class="contact-phone">
+            <span class="contact-phone-label">가맹문의</span>
+            <span class="contact-phone-number">1577.9893</span>
+        </div>
+        <form class="contact-form">
+            <input type="text" placeholder="이름">
+            <input type="tel" placeholder="연락처">
+            <select>
+                <option>희망지역</option>
+                <option>서울</option>
+                <option>경기</option>
+                <option>인천</option>
+                <option>부산</option>
+                <option>기타</option>
+            </select>
+            <button type="submit">상담 신청</button>
+        </form>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2 class="section-title">황금쌀국수가 특별한 이유</h2>
+            <p class="section-desc">10년간의 노하우로 검증된 성공 프랜차이즈</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🍲</div>
+                <h3>정통 베트남 레시피</h3>
+                <p>현지 셰프와 함께 개발한 정통 베트남 레시피로 깊은 맛을 냅니다</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>간편 조리 시스템</h3>
+                <p>본사 물류로 간편 조리! 요리 경험 없어도 누구나 쉽게 운영 가능</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>높은 마진율</h3>
+                <p>평균 원가율 28%! 업계 최고 수준의 마진을 보장합니다</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>체계적 본사 지원</h3>
+                <p>오픈부터 운영까지 전담 슈퍼바이저가 밀착 케어합니다</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu">
+        <div class="section-header">
+            <h2 class="section-title">시그니처 메뉴</h2>
+            <p class="section-desc">베트남 현지의 맛을 그대로 담았습니다</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=600&q=80" alt="쌀국수">
+                </div>
+                <div class="menu-content">
+                    <span class="menu-badge">BEST</span>
+                    <h3>황금 쌀국수</h3>
+                    <p>12시간 우려낸 진한 육수</p>
+                    <div class="menu-price">8,500원</div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92?w=600&q=80" alt="분짜">
+                </div>
+                <div class="menu-content">
+                    <span class="menu-badge">NEW</span>
+                    <h3>숯불 분짜</h3>
+                    <p>직화로 구운 숯불향 가득</p>
+                    <div class="menu-price">9,500원</div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80" alt="반미">
+                </div>
+                <div class="menu-content">
+                    <h3>반미 샌드위치</h3>
+                    <p>바삭한 바게트에 신선한 재료</p>
+                    <div class="menu-price">6,500원</div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="https://images.unsplash.com/photo-1553163147-622ab57be1c7?w=600&q=80" alt="볶음밥">
+                </div>
+                <div class="menu-content">
+                    <h3>해산물 볶음밥</h3>
+                    <p>풍성한 해산물이 가득</p>
+                    <div class="menu-price">9,000원</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">350+</div>
+                <div class="stat-label">전국 가맹점</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10년</div>
+                <div class="stat-label">브랜드 역사</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">96%</div>
+                <div class="stat-label">가맹점 생존율</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5,200</div>
+                <div class="stat-label">월 평균 매출(만원)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Section -->
+    <section class="cost">
+        <div class="cost-container">
+            <div class="cost-content">
+                <h2>투명한 창업 비용 안내</h2>
+                <p>합리적인 창업 비용과 높은 수익률!<br>숨겨진 비용 없이 모든 항목을 투명하게 공개합니다.</p>
+                <div class="cost-table">
+                    <div class="cost-row">
+                        <span class="cost-label">가맹비</span>
+                        <span class="cost-value">800만원</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">교육비</span>
+                        <span class="cost-value">200만원</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">인테리어 (20평 기준)</span>
+                        <span class="cost-value">3,200만원</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">주방 설비</span>
+                        <span class="cost-value">1,800만원</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">총 예상 비용</span>
+                        <span class="cost-value">6,000만원~</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cost-image">
+                <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=800&q=80" alt="매장 인테리어">
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support">
+        <div class="section-header">
+            <h2 class="section-title">본사 지원 시스템</h2>
+            <p class="section-desc">오픈 전부터 안정화까지 본사가 함께합니다</p>
+        </div>
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-icon">📍</div>
+                <h3>상권 분석</h3>
+                <p>빅데이터 기반 상권 분석으로 최적의 입지 선정을 도와드립니다</p>
+            </div>
+            <div class="support-card">
+                <div class="support-icon">🎓</div>
+                <h3>체계적 교육</h3>
+                <p>2주 본사 교육 + 오픈 후 1주 현장 밀착 교육 제공</p>
+            </div>
+            <div class="support-card">
+                <div class="support-icon">🚚</div>
+                <h3>물류 지원</h3>
+                <p>전국 콜드체인 시스템으로 신선한 식재료 정기 배송</p>
+            </div>
+            <div class="support-card">
+                <div class="support-icon">📢</div>
+                <h3>마케팅 지원</h3>
+                <p>TV광고, SNS, 배달앱 등 통합 마케팅 지원</p>
+            </div>
+            <div class="support-card">
+                <div class="support-icon">👨‍💼</div>
+                <h3>전담 슈퍼바이저</h3>
+                <p>정기 방문으로 매출 분석 및 운영 컨설팅</p>
+            </div>
+            <div class="support-card">
+                <div class="support-icon">🛠️</div>
+                <h3>A/S 지원</h3>
+                <p>24시간 긴급 출동 서비스 운영</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="section-header">
+            <h2 class="section-title">가맹점주 후기</h2>
+            <p class="section-desc">실제 점주님들의 생생한 이야기</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">김</div>
+                    <div class="review-info">
+                        <strong>김** 점주님</strong>
+                        <span>서울 강남점 · 2022년 오픈</span>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"외식업 처음인데 본사 교육이 정말 체계적이에요. 지금 월 매출 6천만원 찍고 있습니다!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">박</div>
+                    <div class="review-info">
+                        <strong>박** 점주님</strong>
+                        <span>경기 분당점 · 2021년 오픈</span>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"슈퍼바이저님 덕분에 초반 시행착오 없이 안정적으로 정착했어요. 정말 감사합니다."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">이</div>
+                    <div class="review-info">
+                        <strong>이** 점주님</strong>
+                        <span>부산 해운대점 · 2023년 오픈</span>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"여러 프랜차이즈 비교했는데 황금쌀국수가 가장 투명하고 수익률도 높아요!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>지금 바로 창업 상담 받으세요</h2>
+            <p>10년 노하우의 성공 프랜차이즈, 황금쌀국수와 함께하세요</p>
+            <div class="cta-buttons">
+                <button class="cta-btn cta-btn-primary">📞 창업 상담 신청</button>
+                <button class="cta-btn cta-btn-secondary">📋 창업 설명회 예약</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-name">황금쌀국수</div>
+                <p>베트남 현지의 맛을 그대로! 10년간 검증된 맛과 시스템으로 성공 창업을 약속드립니다.</p>
+                <div class="footer-social">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">📺</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>브랜드</h4>
+                <ul>
+                    <li><a href="#">브랜드 소개</a></li>
+                    <li><a href="#">메뉴 안내</a></li>
+                    <li><a href="#">매장 찾기</a></li>
+                    <li><a href="#">뉴스/이벤트</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>창업 안내</h4>
+                <ul>
+                    <li><a href="#">창업 절차</a></li>
+                    <li><a href="#">창업 비용</a></li>
+                    <li><a href="#">본사 지원</a></li>
+                    <li><a href="#">창업 문의</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>고객센터</h4>
+                <ul>
+                    <li><a href="#">자주 묻는 질문</a></li>
+                    <li><a href="#">1:1 문의</a></li>
+                    <li><a href="#">제휴 문의</a></li>
+                    <li><a href="#">인재 채용</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 황금쌀국수. All rights reserved.</p>
+            <p>사업자등록번호: 123-45-67890 | 대표: 홍길동</p>
+        </div>
+    </footer>
+</body>
+</html>
